@@ -10,17 +10,13 @@
 
 ​	这放在我没有接触到serverless之前，我的想法是这样的：写一个这么的程序是不难，但是我得去买个机器去部署啊；如果有问题不能及时发现同时又得上机器查日志；还得自己去控制程序定时爬取的逻辑等等等。总的来说就是，实现与维护一个这样的程序的成本远大于了其带给我的便利，让我有想法却懒于行动。
 
-![u=1558854510,4269927356&fm=26&gp=0](/Users/zhulifeng/Desktop/u=1558854510,4269927356&fm=26&gp=0.jpg)
-
-
+![image](https://user-images.githubusercontent.com/23744602/61192603-2d0d9880-a6e8-11e9-810a-d37877727bd9.png)
 
 
 
 ​	但是了解serverless的概念后，以上提到阻碍我行动的问题变得不再是问题，例如部署难题，使用serverless就是使用云供应商提供的开发者工具创建函数，打包上传代码即部署成功；又例如定时爬取逻辑，使用其提供的定时触发器能力即可，都大大方便了我的开发，让我更专注于代码实现。这里我不会很官方地去说serverless的概念以及好处，仅是从一个开发者的角度去阐述我的想法。
 
-![u=953710498,1416599985&fm=26&gp=0](/Users/zhulifeng/Desktop/u=953710498,1416599985&fm=26&gp=0.jpg)
-
-
+![image](https://user-images.githubusercontent.com/23744602/61192601-2aab3e80-a6e8-11e9-9bd7-917d2376a10a.png)
 
 
 
@@ -32,7 +28,7 @@
 
   程序的整个流程图如下图所示，逻辑很简单，这个项目的目的不在于实现一个多厉害的功能，而在于ts + node + scf的实践方式的探索。
 
-  ![未命名文件](/Users/zhulifeng/Downloads/未命名文件.png)
+  ![image](https://user-images.githubusercontent.com/23744602/61192599-2848e480-a6e8-11e9-900e-73bc42650267.png)
 
   
 
@@ -40,7 +36,9 @@
 
   开发能在scf运行的nodejs程序的其实与传统的开发nodejs程序在语言编写上并没有太大区别。比较明显的不同在于，我们开发时得有一个入口的函数，比如像这样：
 
-  ![image-20190714165647782](/Users/zhulifeng/Library/Application Support/typora-user-images/image-20190714165647782.png)
+  ![image](https://user-images.githubusercontent.com/23744602/61192297-ecad1b00-a6e5-11e9-8156-28049143595e.png)
+
+  
 
   更具体的入门文档，可以看[此处](https://cloud.tencent.com/product/scf/getting-started)，跟着文档一步步学习编写一个简单的函数。接下来回归正题。
 
@@ -50,7 +48,9 @@
 
     - 安装好后，使用 `scf init`（**具体参数得去看文档填写，这个提个建议，scf init提供交互式操作，采取问答的模式去创建**）创建一个项目、项目文件很简单，一共就四个文件，前三个，应该不多做介绍。第四个文件`template.yaml`称为模板文件，简单来说是描述这个函数的文件，比如函数的环境变量，触发器类型等等，具体还是前往[文档](https://cloud.tencent.com/document/product/583/33454)处查看吧。
 
-      ![image-20190714170808137](/Users/zhulifeng/Library/Application Support/typora-user-images/image-20190714170808137.png)
+      ![image](https://user-images.githubusercontent.com/23744602/61192300-f040a200-a6e5-11e9-96a2-931de8dc69e1.png)
+
+      
 
     - 接下来，就是正常配置tsconfig.json，如果没有安装typescript的同学请去官网安装，然后`tsc --init`就可以快速生成一个tsconfig.json，然后根据自己的需求配置即可。
 
@@ -60,13 +60,17 @@
 
       可以使用npm scripts把typescript的编译和scf cli的本地调试，打包和部署串联在一起，使需要敲打的命令简洁
 
-      ![image-20190714180324671](/Users/zhulifeng/Library/Application Support/typora-user-images/image-20190714180324671.png)
+      ![image](https://user-images.githubusercontent.com/23744602/61192308-f898dd00-a6e5-11e9-80bf-94a125ee26c9.png)
+
+      
 
     - 最后，将本地仓库与远程仓库关联起来。（**这里提一个优化：有一种场景是用户已经创建了一个git仓库，现在需要将仓库里的代码写成scf模式下的代码，并配合scf cli使用，目前scf cli只支持init一个完整的项目，如果支持在一个已有项目中快速生成调试和部署的yaml，对开发者来说是一个比较方便的功能**）
 
   - 编码
 
-    ![image-20190714190416115](/Users/zhulifeng/Library/Application Support/typora-user-images/image-20190714190416115.png)
+    ![image](https://user-images.githubusercontent.com/23744602/61192312-ff275480-a6e5-11e9-9c3f-5d87cd16025e.png)
+
+    
 
     我的主要逻辑代码分为上面的文件。
 
@@ -106,7 +110,7 @@
 
     文件目录：
 
-    ![image-20190714201440733](/Users/zhulifeng/Library/Application Support/typora-user-images/image-20190714201440733.png)
+    ![image](https://user-images.githubusercontent.com/23744602/61192317-04849f00-a6e6-11e9-9c30-9b35ec9b5a49.png)
 
     
 
@@ -114,9 +118,7 @@
 
     指定编译src文件夹下的ts文件，输出到dist文件夹
 
-    ![image-20190714201347911](/Users/zhulifeng/Library/Application Support/typora-user-images/image-20190714201347911.png)
-
-    
+    ![image](https://user-images.githubusercontent.com/23744602/61192316-02224500-a6e6-11e9-82e4-6a887492ea04.png)
 
     
 
@@ -124,7 +126,7 @@
 
     CodeUri指向dist文件夹
 
-    ![image-20190714201601993](/Users/zhulifeng/Library/Application Support/typora-user-images/image-20190714201601993.png)
+    ![image](https://user-images.githubusercontent.com/23744602/61192322-06e6f900-a6e6-11e9-9815-0ca40215a171.png)
 
     
 
@@ -136,19 +138,21 @@
 
     package.json
 
-    ![image-20190714204723143](/Users/zhulifeng/Library/Application%20Support/typora-user-images/image-20190714204723143.png)
+    ![image](https://user-images.githubusercontent.com/23744602/61192329-15351500-a6e6-11e9-8551-d369ab6b9307.png)
 
     
 
     copy_node_modules.js
 
-    ![image-20190714204753393](/Users/zhulifeng/Library/Application%20Support/typora-user-images/image-20190714204753393.png)
+    ![image](https://user-images.githubusercontent.com/23744602/61192335-1c5c2300-a6e6-11e9-9f04-50e7362ee376.png)
 
     
 
     dist文件夹下的文件
 
-    ![image-20190714204832358](/Users/zhulifeng/Library/Application%20Support/typora-user-images/image-20190714204832358.png)
+    ![image](https://user-images.githubusercontent.com/23744602/61192425-c6d44600-a6e6-11e9-87ea-2ffb24964c4c.png)
+
+    
 
     虽然这样做可以运行了，在本地文件目录管理合理，但是提交到云上的代码是编译后的，基本没啥可读性，就是一坨能运行的东西，项目代码也不完整。所以个人认为，**最完美的是本地开发的项目代码和交到云上的项目代码是一致的，不需要通过额外的脚本去阉割**。虽然目前腾讯云scf控制台的webIDE还只是能看入口文件，不过之后会接入cloud studio，起码可以看到整个代码文件夹的每个文件，说不定以后就支持在线支持typescript编译（虽然不知道可不可能）。所以本人开始了第三次尝试。
 
@@ -162,7 +166,7 @@
 
     template.yaml
 
-    ![image-20190714211949173](/Users/zhulifeng/Library/Application%20Support/typora-user-images/image-20190714211949173.png)
+    ![image](https://user-images.githubusercontent.com/23744602/61192426-c936a000-a6e6-11e9-8c4e-3168ff0def97.png)
 
     
 
@@ -172,7 +176,9 @@
 
     但是在部署的时候，
 
-    ![image-20190714212341704](/Users/zhulifeng/Library/Application%20Support/typora-user-images/image-20190714212341704.png)
+    ![image](https://user-images.githubusercontent.com/23744602/61192432-d2c00800-a6e6-11e9-8cff-438f401c675b.png)
+
+    
 
     
 
@@ -192,11 +198,12 @@
 
     编辑根目录下的index.ts和src文件夹下的ts文件，剔除node_modules，输出到根目录
 
-    ![image-20190714214021576](/Users/zhulifeng/Library/Application Support/typora-user-images/image-20190714214021576.png)
-
     
 
-    ![image-20190714214000532](/Users/zhulifeng/Library/Application Support/typora-user-images/image-20190714214000532.png)
+    ![image](https://user-images.githubusercontent.com/23744602/61192445-e5d2d800-a6e6-11e9-9e4d-c8f9bdc7bfab.png)
+
+    
+    ![image](https://user-images.githubusercontent.com/23744602/61192443-e1a6ba80-a6e6-11e9-98f9-c79aaed5cfa3.png)
 
     
 
@@ -204,13 +211,15 @@
 
     CodeUri改成根目录，Handler改成 index.main_handler，即跟cli生成的一样
 
-    ![image-20190714213852928](/Users/zhulifeng/Library/Application Support/typora-user-images/image-20190714213852928.png)
+    ![image](https://user-images.githubusercontent.com/23744602/61192437-d9e71600-a6e6-11e9-96ae-b298715c0d2d.png)
 
     
 
     编译后结果
 
-    ![image-20190714214308033](/Users/zhulifeng/Library/Application Support/typora-user-images/image-20190714214308033.png)
+    ![image](https://user-images.githubusercontent.com/23744602/61192447-e9665f00-a6e6-11e9-926c-43eaea8c0302.png)
+
+    
 
     
 
